@@ -1,0 +1,20 @@
+/*Este archivo contiene las variables CSS para el diseño del sitio web*/
+
+:root {
+    /* Colores principales */
+    --fondo:  #0e0b08;
+    --fondo-suave: #1a140e;
+    --texto: #f3ece0;
+    --dorado: #c9a96e;
+    --dorado-hover: #dcc08a;
+
+
+    /* Tipografía */
+    --fuente-titulo: "Cormorant Garamond", Georgia, serif;
+    --fuente-texto: "Jost", system-ui, sans-serif;
+
+    /* Medidas reutilizables */
+    --radio: 6px; /*redondeo de los botones*/
+    --margen-lateral: 5vw; /*margen izquierdo/derecho proporcional a la pantalla*/
+
+}

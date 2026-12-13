@@ -1,0 +1,46 @@
+/*Este archivo contiene reglas generales que afectan a toda la pagina*/
+
+
+/* Quita márgenes y paddings por defecto del navegador para controlar todo.
+   box-sizing: border-box hace que el padding NO agrande los elementos. */
+
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Quita márgenes y paddings por defecto del navegador para controlar todo.
+   box-sizing: border-box hace que el padding NO agrande los elementos. */
+
+html {
+    scroll-behavior: smooth;
+}   
+
+body {
+    font-family: var(--fuente-texto);
+    background: var(--fondo);
+    color: var(--texto);
+    -webkit-font-smoothing: antialiased; /* texto más fino en Mac/iPhone */
+}
+
+
+/* Contorno visible cuando alguien navega con el teclado (tecla Tab).
+   Es importante para la accesibilidad. */
+
+a:focus-visible {
+    outline: 2px solid var(--dorado);
+    outline-offset: 4px;
+}   
+
+
+/* Respeta a quienes tienen desactivadas las animaciones en su dispositivo */
+
+@media (prefers-reduced-motion: reduce) {
+    *{
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+

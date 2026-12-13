@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Casa Ámbar | Cocina de familia en Santiago</title>
+
+    <meta name="description" content="Casa Ámbar: cocina chilena de familia desde 2009. Conoce nuestra historia, horarios y ubicación.">
+
+
+    <!-- Tipografias de google fonts:
+         cormorant garamond (titulos) y jost (texto) -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+
+
+    <!-- Hojas de estilo, primero variables, luego lo base, y al final lo especifico de cada seccion -->
+     <link rel="stylesheet" href="css/variables.css">
+     <link rel="stylesheet" href="css/base.css">
+     <link rel="stylesheet" href="css/secciones.css">
+
+</head>
+<body>
+
+
+    <!--Portada-->
+    <header class="portada">
+
+
+        <!-- barra superior: logo + enlaces -->
+         <nav class="barra" arial-label="Navegación principal">
+            <a class="logo" href="#">Casa Ámbar</a>
+
+            <ul class="menu">
+
+                <!-- los href con # aountan a secciones creadas mas abajo de la página-->
+                <li><a href="#ubicacion">Ubicación</a></li>
+                <li><a href="#horarios">Horarios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+
+            </ul>
+         </nav>
+
+
+         <!--Mensaje central de quienes somos-->
+        <main class="contenido">
+            <h1>Cocina de familia, servida con calma</h1>
+
+            <p class="contenido">
+                Casa Ámbar nació en 2009 en la cocina de doña Rosa, que preparaba los
+                almuerzos de los domingos para toda la familia. Con el tiempo, los vecinos
+                empezaron a llegar a su mesa y esa mesa se convirtió en restaurante. Hoy,
+                sus hijos mantienen las mismas recetas: fuego lento, ingredientes de la
+                feria y la sensación de comer en casa.
+            </p>
+            
+            <div class="acciones">
+              <!-- Enlace de WhatsApp con formato wa.me/NÚMERO?text=MENSAJE
+               target="_blank" lo abre en otra pestaña; rel="noopener" es por seguridad. -->
+
+               <a class="boton principal"
+                  href="https://wa.me/56912345678?text=Hola%2C%20quiero%20reservar%20una%20mesa" 
+                  target="_blank" rel="noopener">Reservar por WhatsApp</a>
+
+
+
+                <a class="boton secundario" href="carta">Ver la carta</a>  
+                
+
+
+        
+            </div>
+        </main>
+        
+        <p class="pie-portada">Santiago de Chile · Desde 2009</p>
+
+
+    </header>
+    
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* =========================================================
+   SECCIONES.CSS
+   Estilos de cada parte de la página.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   1) PORTADA (HERO)
+   Ocupa toda la pantalla y apila sus hijos en columna:
+   barra arriba, contenido al centro, pie abajo.
+   --------------------------------------------------------- */
+
+.portada {
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    /* FONDO en dos capas (la de arriba se dibuja encima):
+     - Capa 1: degradado oscuro para que el texto siempre se lea bien.
+     - Capa 2: la foto del local.
+     - Capa 3: resplandor cálido que se usa mientras no hay foto. */
+    
+    background:
+      linear-gradient(180deg, rgba(14,11,8, .78) 0%, rgba(14,11,8, .55) 45%, rgba(14,11,8, .95) 100%),
+      radial-gradient(ellipse at 70% 30%, #3a2a17 0%, var(--fondo-suave) 45%, var(--fondo) 100%); 
+
+}   
+
+
+
+/* ---------------------------------------------------------
+   2) BARRA SUPERIOR
+   Logo a la izquierda, enlaces a la derecha.
+   --------------------------------------------------------- */
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.6rem var(--margen-lateral);
+    gap: 1rem;
+    flex-wrap: wrap;
+
+}
+
+/* El nombre del restaurante hace de logo */
+.logo{
+    font-family: var(--fuente-titulo);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+/* Lista de enlaces: Ubicación, Horarios y Contacto */
+.menu {
+    display: flex;
+    gap: 2.2rem;
+    list-style: none;
+}
+
+.menu a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-size: .95rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid transparent;
+    transition: color .25s, border-color .25s;
+
+}
+
+.menu a:hover {
+    color: var(--dorado);
+    border-bottom-color: var(--dorado);
+}
+
+
+/* ---------------------------------------------------------
+   3) CONTENIDO CENTRAL: "QUIÉNES SOMOS"
+   flex: 1 = ocupa todo el espacio sobrante entre la barra y el pie.
+   --------------------------------------------------------- */
+
+.contenido{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 6vw 5rem;
+    
+
+}
+
+/* Línea dorada decorativa sobre el título.
+   ::before crea un elemento "invisible" antes del contenido; necesita content: "" */
+
+.contenido::before {
+  content: "";
+  width: 56px;
+  height: 1px;
+  background: var(--dorado);
+  margin-bottom: 2rem;
+}
+
+/* Título principal.
+   clamp(mínimo, ideal, máximo): crece con la pantalla sin pasarse
+   ni en celulares ni en monitores grandes. */
+h1 {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.1;
+  max-width: 18ch;                 /* 18ch = ancho de ~18 caracteres: obliga a partir en 2 líneas */
+  margin-bottom: 1.6rem;
+}
+
+/* Párrafo con la historia del restaurante */
+.historia {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  line-height: 1.8;                /* espacio entre líneas: más aire = más elegante */
+  color: var(--texto-suave);
+  max-width: 58ch;                 /* ~58 caracteres por línea = lectura cómoda */
+  margin-bottom: 2.6rem;
+}
+
+/* ---------------------------------------------------------
+   4) BOTONES
+   --------------------------------------------------------- */
+.acciones {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Estilo común a los dos botones */
+.boton {
+  font-size: .95rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: .9rem 2rem;
+  border-radius: var(--radio);
+  border: 1px solid var(--dorado);
+  transition: background .25s, color .25s, transform .25s;
+}
+
+/* Botón principal: relleno dorado */
+.boton.principal {
+  background: var(--dorado);
+  color: var(--fondo);
+}
+.boton.principal:hover {
+  background: var(--dorado-hover);
+  transform: translateY(-2px);     /* sube un poquito al pasar el mouse */
+}
+
+/* Botón secundario: solo borde, para que el principal destaque más */
+.boton.secundario {
+  background: transparent;
+  color: var(--dorado);
+}
+.boton.secundario:hover {
+  background: rgba(201, 169, 110, .12);   /* dorado al 12% de opacidad */
+}
+
+/* ---------------------------------------------------------
+   5) PIE DE LA PORTADA
+   --------------------------------------------------------- */
+.pie-portada {
+  padding: 0 var(--margen-lateral) 2rem;
+  text-align: center;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  color: var(--texto-suave);
+}
+
+/* ---------------------------------------------------------
+   6) ADAPTACIÓN A CELULARES (pantallas de hasta 640px de ancho)
+   --------------------------------------------------------- */
+@media (max-width: 640px) {
+  .barra   { justify-content: center; }          /* logo y menú centrados */
+  .menu    { gap: 1.4rem; }
+  .acciones { width: 100%; }
+  .boton   { width: 100%; text-align: center; }  /* botones a todo el ancho */
+}
+
+   
+
+
