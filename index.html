@@ -1,84 +1,185 @@
 <!DOCTYPE html>
+<!-- Idioma de la página: ayuda a Google y a los lectores de pantalla -->
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Casa Ámbar | Cocina de familia en Santiago</title>
+  <meta charset="UTF-8">
+  <!-- Hace que la página se adapte al ancho del celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa Ámbar | Cocina de familia en Santiago</title>
+  <!-- Descripción que Google muestra debajo del título en los resultados -->
+  <meta name="description" content="Casa Ámbar: cocina chilena de familia desde 2009. Conoce nuestra historia, horarios y ubicación.">
 
-    <meta name="description" content="Casa Ámbar: cocina chilena de familia desde 2009. Conoce nuestra historia, horarios y ubicación.">
+  <!-- Tipografías de Google Fonts:
+       Cormorant Garamond (títulos, elegante) y Jost (textos y menú, limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
+  <!-- Marca la página como "con JavaScript" ANTES de cargar los estilos.
+       Los estilos de scroll reveal (que ocultan los textos hasta que aparecen)
+       solo actúan si esta clase existe.
+       RED DE SEGURIDAD: si reveal.js no avisa que arrancó en 2,5 segundos
+       (nombre o ruta mal escritos, error de código...), quitamos la clase
+       y todo el contenido se muestra normal, sin animación. -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.revealListo) document.documentElement.classList.remove("js");
+    }, 2500);
+  </script>
 
-    <!-- Tipografias de google fonts:
-         cormorant garamond (titulos) y jost (texto) -->
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-
-
-
-    <!-- Hojas de estilo, primero variables, luego lo base, y al final lo especifico de cada seccion -->
-     <link rel="stylesheet" href="css/variables.css">
-     <link rel="stylesheet" href="css/base.css">
-     <link rel="stylesheet" href="css/secciones.css">
-
+  <!-- Hojas de estilo. EL ORDEN IMPORTA: primero las variables, luego lo base,
+       y al final lo específico de cada sección (la última puede sobrescribir a las anteriores). -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/secciones.css">
 </head>
+
 <body>
+  <!-- PORTADA: ocupa toda la pantalla. Su estilo está en secciones.css -->
+  <header class="portada">
+
+    <!-- VIDEO DE FONDO.
+         autoplay + muted + loop + playsinline: la combinación que exigen los navegadores
+           para que un video arranque solo (sin sonido, en bucle y sin abrirse a pantalla
+           completa en iPhone).
+         poster: foto que se ve mientras el video carga, o si no puede reproducirse.
+         aria-hidden="true": es decorativo, los lectores de pantalla lo ignoran.
+         La ruta del video va en data-src (y no en src) a propósito: js/video.js decide
+         si conviene descargarlo (por ejemplo, no lo hace si la persona ahorra datos). -->
+    <video class="portada-video" autoplay muted loop playsinline
+           poster="img/local/portada-poster.jpg" aria-hidden="true" tabindex="-1">
+      <source data-src="video/portada.mp4" type="video/mp4">
+    </video>
+
+    <!-- BARRA SUPERIOR: logo + enlaces.
+         aria-label describe la navegación a quienes usan lector de pantalla -->
+    <nav class="barra" aria-label="Navegación principal">
+      <a class="logo" href="#">Casa Ámbar</a>
+
+      <ul class="menu">
+        <!-- Los href con # apuntan a secciones de más abajo en la página -->
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+
+    <!-- MENSAJE CENTRAL: quiénes somos.
+         Es un <div> y no un <main> porque <main> no puede ir dentro de <header>.
+         El <main> de la página envuelve más abajo a las secciones de contenido.
+         data-reveal activa la aparición suave; --retraso hace que cada elemento
+         aparezca un poco después del anterior. -->
+    <div class="contenido">
+      <h1 data-reveal>Cocina de familia, servida con calma</h1>
+
+      <!-- Historia inventada: cámbiala por la real cuando tengas un cliente -->
+      <p class="historia" data-reveal style="--retraso:.15s">
+        Casa Ámbar nació en 2009 en la cocina de doña Rosa, que preparaba los
+        almuerzos de los domingos para toda la familia. Con el tiempo, los vecinos
+        empezaron a llegar a su mesa y esa mesa se convirtió en restaurante. Hoy,
+        sus hijos mantienen las mismas recetas: fuego lento, ingredientes de la
+        feria y la sensación de comer en casa.
+      </p>
+
+      <div class="acciones" data-reveal style="--retraso:.3s">
+        <!-- Enlace de WhatsApp con formato wa.me/NÚMERO?text=MENSAJE
+             Reemplaza 56912345678 por el número real (código de país + número, sin +).
+             target="_blank" lo abre en otra pestaña; rel="noopener" es por seguridad. -->
+        <a class="boton principal"
+           href="https://wa.me/56912345678?text=Hola%2C%20quiero%20reservar%20una%20mesa"
+           target="_blank" rel="noopener">Reservar por WhatsApp</a>
+
+        <!-- Más adelante apuntará a la sección de la carta -->
+        <a class="boton secundario" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+
+    <p class="pie-portada">Santiago de Chile · Desde 2009</p>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: aquí irán todas las secciones (ubicación, carta, galería...).
+       Solo debe haber un <main> por página; ayuda a lectores de pantalla y a Google. -->
+  <main>
+
+    <!-- =====================================================
+         SECCIÓN UBICACIÓN Y HORARIOS
+         El id="ubicacion" es lo que hace funcionar el enlace "Ubicación" de la barra.
+         ===================================================== -->
+    <section class="info" id="ubicacion">
+
+      <!-- Título de la sección, con la misma línea dorada de la portada -->
+      <h2 class="info-titulo" data-reveal>Visítanos</h2>
+      <p class="info-bajada" data-reveal style="--retraso:.1s">Te esperamos con la mesa puesta.</p>
+
+      <!-- Contenedor en 2 columnas: horarios a la izquierda, mapa a la derecha -->
+      <div class="info-grilla">
+
+        <!-- ---------- COLUMNA 1: HORARIOS ----------
+             id="horarios" hace funcionar el enlace "Horarios" de la barra -->
+        <div class="horarios" id="horarios" data-reveal>
+          <h3>Horarios</h3>
+
+          <!-- Una tabla es lo correcto aquí porque son datos en filas y columnas.
+               data-dias guarda los números de día (0 = domingo ... 6 = sábado):
+               el archivo horarios.js los usa para resaltar el día de hoy. -->
+          <table>
+            <tbody>
+              <tr data-dias="1 2 3 4">
+                <th scope="row">Lunes a jueves</th>
+                <td>12:30 – 23:00</td>
+              </tr>
+              <tr data-dias="5 6">
+                <th scope="row">Viernes y sábado</th>
+                <td>12:30 – 00:30</td>
+              </tr>
+              <tr data-dias="0">
+                <th scope="row">Domingo</th>
+                <td>12:30 – 17:00</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="nota">Los domingos servimos solo almuerzo familiar.</p>
+        </div>
+
+        <!-- ---------- COLUMNA 2: MAPA Y DIRECCIÓN ---------- -->
+        <div class="lugar" data-reveal style="--retraso:.2s">
+          <h3>Dónde estamos</h3>
+          <p class="direccion">
+            Av. Providencia 1234, Providencia<br>
+            Santiago, Chile
+          </p>
+
+          <!-- MAPA DE GOOGLE (sin API key):
+               1. Abre Google Maps y busca la dirección.
+               2. Compartir → Insertar un mapa → Copiar HTML.
+               3. Pega ese <iframe> en lugar de este.
+               Esta versión usa una búsqueda simple y sirve para la demo.
+               loading="lazy" hace que el mapa cargue solo al acercarse; title ayuda a la accesibilidad. -->
+          <div class="mapa">
+            <iframe
+              src="https://www.google.com/maps?q=Av.+Providencia+1234,+Santiago,+Chile&output=embed"
+              title="Mapa de Casa Ámbar"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+
+          <!-- Abre Google Maps con la ruta ya trazada hacia el local -->
+          <a class="boton secundario"
+             href="https://www.google.com/maps/dir/?api=1&destination=Av.+Providencia+1234,+Santiago,+Chile"
+             target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
 
 
-    <!--Portada-->
-    <header class="portada">
+  <script src="js/horarios.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/video.js" defer></script>
 
-
-        <!-- barra superior: logo + enlaces -->
-         <nav class="barra" arial-label="Navegación principal">
-            <a class="logo" href="#">Casa Ámbar</a>
-
-            <ul class="menu">
-
-                <!-- los href con # aountan a secciones creadas mas abajo de la página-->
-                <li><a href="#ubicacion">Ubicación</a></li>
-                <li><a href="#horarios">Horarios</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-
-            </ul>
-         </nav>
-
-
-         <!--Mensaje central de quienes somos-->
-        <main class="contenido">
-            <h1>Cocina de familia, servida con calma</h1>
-
-            <p class="contenido">
-                Casa Ámbar nació en 2009 en la cocina de doña Rosa, que preparaba los
-                almuerzos de los domingos para toda la familia. Con el tiempo, los vecinos
-                empezaron a llegar a su mesa y esa mesa se convirtió en restaurante. Hoy,
-                sus hijos mantienen las mismas recetas: fuego lento, ingredientes de la
-                feria y la sensación de comer en casa.
-            </p>
-            
-            <div class="acciones">
-              <!-- Enlace de WhatsApp con formato wa.me/NÚMERO?text=MENSAJE
-               target="_blank" lo abre en otra pestaña; rel="noopener" es por seguridad. -->
-
-               <a class="boton principal"
-                  href="https://wa.me/56912345678?text=Hola%2C%20quiero%20reservar%20una%20mesa" 
-                  target="_blank" rel="noopener">Reservar por WhatsApp</a>
-
-
-
-                <a class="boton secundario" href="carta">Ver la carta</a>  
-                
-
-
-        
-            </div>
-        </main>
-        
-        <p class="pie-portada">Santiago de Chile · Desde 2009</p>
-
-
-    </header>
-    
 </body>
 </html>

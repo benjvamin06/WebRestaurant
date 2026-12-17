@@ -43,4 +43,34 @@ a:focus-visible {
     }
 }
 
+/* =========================================================
+   SCROLL REVEAL 
+   Los elementos con data-reveal parten ocultos y desplazados
+   hacia abajo; al recibir la clase "visible" suben y aparecen.
+   ========================================================= */
+
+/* Todo va dentro de ".js" (una clase que el HTML agrega solo si JavaScript
+   funciona). Así, si el JS fallara, el contenido seguiría visible. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);                 /* parte 28px más abajo de su lugar */
+  transition: opacity .9s ease, transform .9s ease;
+  transition-delay: var(--retraso, 0s);        /* retraso opcional, se define en el HTML */
+}
+
+/* Estado final: opaco y en su posición original */
+.js [data-reveal].visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Si la persona desactivó las animaciones en su dispositivo, se muestra todo directo */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 

@@ -1,80 +1,115 @@
 /* =========================================================
    SECCIONES.CSS
-   Estilos de cada parte de la página.
+   Estilos de cada parte de la página, en este orden:
+   1) Portada con video   2) Barra superior   3) Contenido central
+   4) Botones   5) Pie de la portada   6) Ubicación y horarios
+   7) Adaptación a celulares
    ========================================================= */
 
 
 /* ---------------------------------------------------------
-   1) PORTADA (HERO)
-   Ocupa toda la pantalla y apila sus hijos en columna:
-   barra arriba, contenido al centro, pie abajo.
+   1) PORTADA (HERO) CON VIDEO DE FONDO
+   Ocupa toda la pantalla y se arma en capas, de atrás hacia adelante:
+     capa 0: el video (o la foto de respaldo si no carga)
+     capa 1: un degradado oscuro encima, para que el texto se lea siempre
+     capa 2: el contenido (barra, título, botones, pie)
    --------------------------------------------------------- */
-
 .portada {
-    min-height: 100vh; 
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
+  min-height: 100vh;               /* 100vh = 100% del alto de la pantalla */
+  display: flex;
+  flex-direction: column;          /* apila: barra arriba, contenido al centro, pie abajo */
+  position: relative;              /* necesario: el video y el degradado se posicionan respecto a la portada */
+  overflow: hidden;
 
-    /* FONDO en dos capas (la de arriba se dibuja encima):
-     - Capa 1: degradado oscuro para que el texto siempre se lea bien.
-     - Capa 2: la foto del local.
-     - Capa 3: resplandor cálido que se usa mientras no hay foto. */
-    
-    background:
-      linear-gradient(180deg, rgba(14,11,8, .78) 0%, rgba(14,11,8, .55) 45%, rgba(14,11,8, .95) 100%),
-      radial-gradient(ellipse at 70% 30%, #3a2a17 0%, var(--fondo-suave) 45%, var(--fondo) 100%); 
+  /* FONDO DE RESPALDO (se ve si el video no carga o está desactivado):
+     la foto "poster" y, debajo, el resplandor cálido. Si la foto no existe,
+     el navegador simplemente muestra el resplandor. */
+  background:
+    url("../img/local/portada-poster.jpg") center / cover no-repeat,
+    radial-gradient(ellipse at 70% 30%, #3a2a17 0%, var(--fondo-suave) 45%, var(--fondo) 100%);
+}
 
-}   
+/* Capa 0: el video ocupa toda la portada.
+   object-fit: cover = llena el espacio recortando lo que sobre, sin deformarse. */
+.portada-video {
+  position: absolute;
+  inset: 0;                        /* atajo de top/right/bottom/left: 0 */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
 
+/* Capa 1: degradado oscuro sobre el video.
+   AJUSTE: los números .70 / .45 / .92 son la oscuridad arriba / al centro / abajo.
+   Súbelos si el texto no se lee bien, bájalos si quieres ver más el video. */
+.portada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(14,11,8,.70) 0%, rgba(14,11,8,.45) 45%, rgba(14,11,8,.92) 100%);
+}
+
+/* Capa 2: todo lo demás de la portada (barra, contenido, pie) va por encima.
+   ":not(.portada-video)" = todos los hijos directos menos el video. */
+.portada > :not(.portada-video) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Sombra suave detrás del título y la historia: refuerza la lectura cuando
+   el video tiene zonas claras. Sube el .6 a .8 si aún no se lee bien. */
+.portada h1,
+.portada .historia {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
 
 
 /* ---------------------------------------------------------
    2) BARRA SUPERIOR
    Logo a la izquierda, enlaces a la derecha.
    --------------------------------------------------------- */
-
 .barra {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.6rem var(--margen-lateral);
-    gap: 1rem;
-    flex-wrap: wrap;
-
+  display: flex;
+  justify-content: space-between;  /* empuja el logo a un lado y el menú al otro */
+  align-items: center;             /* los centra verticalmente entre sí */
+  padding: 1.6rem var(--margen-lateral);
+  gap: 1rem;
+  flex-wrap: wrap;                 /* en celulares, el menú baja si no cabe */
 }
 
-/* El nombre del restaurante hace de logo */
-.logo{
-    font-family: var(--fuente-titulo);
-    font-size: 1.7rem;
-    font-weight: 600;
-    letter-spacing: 0.4em;
-    color: var(--texto);
-    text-decoration: none;
+/* El nombre del restaurante hace de logo.
+   letter-spacing separa las letras: .4em = muy espaciado (tu elección).
+   Si quieres un espaciado sutil, usa .04em */
+.logo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: .4em;
+  color: var(--texto);
+  text-decoration: none;
 }
 
 /* Lista de enlaces: Ubicación, Horarios y Contacto */
 .menu {
-    display: flex;
-    gap: 2.2rem;
-    list-style: none;
+  display: flex;
+  gap: 2.2rem;
+  list-style: none;                /* quita los puntos de la lista */
 }
 
 .menu a {
-    color: var(--texto-suave);
-    text-decoration: none;
-    font-size: .95rem;
-    padding-bottom: .3rem;
-    border-bottom: 1px solid transparent;
-    transition: color .25s, border-color .25s;
-
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: .95rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid transparent;   /* línea invisible que se pinta al pasar el mouse */
+  transition: color .25s, border-color .25s;
 }
 
 .menu a:hover {
-    color: var(--dorado);
-    border-bottom-color: var(--dorado);
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
 }
 
 
@@ -82,22 +117,18 @@
    3) CONTENIDO CENTRAL: "QUIÉNES SOMOS"
    flex: 1 = ocupa todo el espacio sobrante entre la barra y el pie.
    --------------------------------------------------------- */
-
-.contenido{
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2rem 6vw 5rem;
-    
-
+.contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;             /* centra horizontalmente */
+  justify-content: center;         /* centra verticalmente */
+  text-align: center;
+  padding: 2rem 6vw 5rem;
 }
 
 /* Línea dorada decorativa sobre el título.
    ::before crea un elemento "invisible" antes del contenido; necesita content: "" */
-
 .contenido::before {
   content: "";
   width: 56px;
@@ -127,6 +158,7 @@ h1 {
   max-width: 58ch;                 /* ~58 caracteres por línea = lectura cómoda */
   margin-bottom: 2.6rem;
 }
+
 
 /* ---------------------------------------------------------
    4) BOTONES
@@ -168,6 +200,7 @@ h1 {
   background: rgba(201, 169, 110, .12);   /* dorado al 12% de opacidad */
 }
 
+
 /* ---------------------------------------------------------
    5) PIE DE LA PORTADA
    --------------------------------------------------------- */
@@ -179,16 +212,142 @@ h1 {
   color: var(--texto-suave);
 }
 
+
 /* ---------------------------------------------------------
-   6) ADAPTACIÓN A CELULARES (pantallas de hasta 640px de ancho)
+   6) SECCIÓN UBICACIÓN Y HORARIOS
    --------------------------------------------------------- */
-@media (max-width: 640px) {
-  .barra   { justify-content: center; }          /* logo y menú centrados */
-  .menu    { gap: 1.4rem; }
-  .acciones { width: 100%; }
-  .boton   { width: 100%; text-align: center; }  /* botones a todo el ancho */
+.info {
+  background: var(--fondo-suave);            /* un tono apenas distinto al de la portada separa las secciones */
+  padding: 6rem var(--margen-lateral);       /* aire arriba/abajo y margen lateral */
+  text-align: center;
+  scroll-margin-top: 1rem;                   /* al saltar con el enlace, deja un respiro arriba */
 }
 
-   
+/* Título "Visítanos" con la línea dorada arriba (mismo detalle que la portada) */
+.info-titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: .6rem;
+}
+.info-titulo::before {
+  content: "";
+  display: block;                            /* para que la línea quede arriba y no al lado */
+  width: 56px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 0 auto 1.6rem;                     /* auto a los lados = centrada */
+}
+
+.info-bajada {
+  color: var(--texto-suave);
+  font-weight: 300;
+  margin-bottom: 3.5rem;
+}
+
+/* Grilla de 2 columnas iguales (1fr 1fr). max-width evita que se estire en monitores grandes */
+.info-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  max-width: 1000px;
+  margin: 0 auto;                            /* centra la grilla en la página */
+  text-align: left;
+}
+
+/* Subtítulos "Horarios" y "Dónde estamos" */
+.info h3 {
+  font-family: var(--fuente-titulo);
+  font-weight: 500;
+  font-size: 1.7rem;
+  color: var(--dorado);
+  margin-bottom: 1.4rem;
+}
+
+/* ---------- Tabla de horarios ---------- */
+.horarios table {
+  width: 100%;
+  border-collapse: collapse;                 /* une los bordes de las celdas en una sola línea */
+}
+.horarios th,
+.horarios td {
+  padding: 1rem .4rem;
+  border-bottom: 1px solid rgba(201, 169, 110, .22);   /* línea dorada muy suave entre filas */
+  font-weight: 300;
+}
+.horarios th {
+  text-align: left;                          /* los <th> vienen centrados por defecto */
+  color: var(--texto);
+  font-weight: 400;
+}
+.horarios td {
+  text-align: right;
+  color: var(--texto-suave);
+}
+
+/* Fila del día de hoy (la clase "hoy" la agrega horarios.js) */
+.horarios tr.hoy th,
+.horarios tr.hoy td {
+  color: var(--dorado);
+  font-weight: 500;
+}
+
+.nota {
+  margin-top: 1.2rem;
+  font-size: .9rem;
+  font-style: italic;
+  color: var(--texto-suave);
+}
+
+/* ---------- Dirección y mapa ---------- */
+.direccion {
+  line-height: 1.7;
+  color: var(--texto-suave);
+  margin-bottom: 1.4rem;
+}
+
+.mapa {
+  height: 280px;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(201, 169, 110, .35);
+  border-radius: var(--radio);
+  overflow: hidden;                          /* recorta el mapa a las esquinas redondeadas */
+  background: var(--fondo);                  /* color que se ve mientras el mapa carga */
+}
+.mapa iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Truco para oscurecer el mapa y que combine con la paleta.
+     Si no te gusta cómo queda, borra esta línea y se verá el mapa normal. */
+  filter: grayscale(.4) invert(.9) hue-rotate(180deg) contrast(.9);
+}
+
+/* El botón "Cómo llegar" es un enlace (<a>), que por defecto es "en línea" y su
+   relleno se sale de su caja. inline-block lo convierte en un bloque que respeta márgenes. */
+.lugar .boton {
+  display: inline-block;
+}
 
 
+/* ---------------------------------------------------------
+   7) ADAPTACIÓN A CELULARES
+   Van al final del archivo a propósito: así sobrescriben a las reglas de arriba.
+   --------------------------------------------------------- */
+
+/* Tabletas y celulares grandes (hasta 760px): ubicación en una sola columna */
+@media (max-width: 760px) {
+  .info { padding: 4rem var(--margen-lateral); }
+  .info-grilla {
+    grid-template-columns: 1fr;              /* una sola columna: horarios arriba, mapa abajo */
+    gap: 3rem;
+  }
+}
+
+/* Celulares (hasta 640px) */
+@media (max-width: 640px) {
+  .barra    { justify-content: center; }           /* logo y menú centrados */
+  .menu     { gap: 1.4rem; }
+  .acciones { width: 100%; }
+  .boton    { width: 100%; text-align: center; }   /* botones a todo el ancho */
+}
