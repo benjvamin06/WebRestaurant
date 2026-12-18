@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta | Casa Ámbar</title>
+  <meta name="description" content="La carta de Casa Ámbar: entradas, platos de fondo y postres de cocina chilena de familia.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.revealListo) document.documentElement.classList.remove("js");
+    }, 2500);
+  </script>
+
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/secciones.css">
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <nav class="barra" aria-label="Navegación principal">
+      <a class="logo" href="index.html">Casa Ámbar</a>
+
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#ubicacion">Ubicación</a></li>
+        <li><a href="index.html#horarios">Horarios</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="info carta" id="carta">
+      <h1 class="info-titulo" data-reveal>Nuestra carta</h1>
+      <p class="info-bajada" data-reveal style="--retraso:.1s">Recetas de casa, hechas con calma.</p>
+
+      
+      <div class="carta-tabs" id="carta-tabs" role="group" aria-label="Categorías de la carta"></div>
+
+
+      <div class="carta-grilla" id="carta-grilla" aria-live="polite"></div>
+
+
+   
+      <div class="carta-pie">
+        <div class="acciones">
+          <a class="boton principal"
+             href="https://wa.me/56912345678?text=Hola%2C%20quiero%20reservar%20una%20mesa"
+             target="_blank" rel="noopener">Reservar por WhatsApp</a>
+          <a class="boton secundario" href="index.html">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+  <script src="js/reveal.js" defer></script>
+  <script src="js/carta.js" defer></script>
+</body>
+</html>

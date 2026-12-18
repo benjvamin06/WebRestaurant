@@ -1,0 +1,15 @@
+{
+  "categorias": [
+    {
+      "nombre": "Platos de fondo",
+      "platos": [
+        {
+          "nombre": "Pastel de choclo",
+          "descripcion": "Pino de carne, pollo y huevo, cubierto con pasta de choclo y gratinado en greda",
+          "precio": 11900,
+          "imagen": "img/platos/pastel-de-choclo.jpg"
+        }
+      ]
+    }
+  ]
+}
